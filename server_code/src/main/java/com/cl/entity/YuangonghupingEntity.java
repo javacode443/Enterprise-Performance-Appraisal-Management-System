@@ -1,0 +1,362 @@
+package com.cl.entity;
+
+import com.baomidou.mybatisplus.annotations.TableId;
+import com.baomidou.mybatisplus.annotations.TableName;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.lang.reflect.InvocationTargetException;
+
+import java.io.Serializable;
+import java.util.Date;
+import java.util.List;
+
+import org.springframework.format.annotation.DateTimeFormat;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.apache.commons.beanutils.BeanUtils;
+import com.baomidou.mybatisplus.annotations.TableField;
+import com.baomidou.mybatisplus.enums.FieldFill;
+import com.baomidou.mybatisplus.enums.IdType;
+
+
+/**
+ * 员工互评
+ * 数据库通用操作实体类（普通增删改查）
+ * @author 
+ * @email 
+ * @date 2023-12-30 01:50:33
+ */
+@TableName("yuangonghuping")
+public class YuangonghupingEntity<T> implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+
+	public YuangonghupingEntity() {
+		
+	}
+	
+	public YuangonghupingEntity(T t) {
+		try {
+			BeanUtils.copyProperties(this, t);
+		} catch (IllegalAccessException | InvocationTargetException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	/**
+	 * 主键id
+	 */
+	@TableId
+	private Long id;
+	/**
+	 * 项目名称
+	 */
+					
+	private String xiangmumingcheng;
+	
+	/**
+	 * 考核类别
+	 */
+					
+	private String kaoheleibie;
+	
+	/**
+	 * 项目图片
+	 */
+					
+	private String xiangmutupian;
+	
+	/**
+	 * 项目说明
+	 */
+					
+	private String xiangmushuoming;
+	
+	/**
+	 * 自评评分
+	 */
+					
+	private String zipingpingfen;
+	
+	/**
+	 * 自评依据
+	 */
+					
+	private String zipingyiju;
+	
+	/**
+	 * 员工账号
+	 */
+					
+	private String yuangongzhanghao;
+	
+	/**
+	 * 员工姓名
+	 */
+					
+	private String yuangongxingming;
+	
+	/**
+	 * 企业名称
+	 */
+					
+	private String qiyemingcheng;
+	
+	/**
+	 * 组长账号
+	 */
+					
+	private String zuzhangzhanghao;
+	
+	/**
+	 * 组长姓名
+	 */
+					
+	private String zuzhangxingming;
+	
+	/**
+	 * 互评员工
+	 */
+					
+	private String hupingyuangong;
+	
+	/**
+	 * 互评评分
+	 */
+					
+	private String hupingpingfen;
+	
+	/**
+	 * 互评依据
+	 */
+					
+	private String hupingyiju;
+	
+	/**
+	 * 是否审核
+	 */
+					
+	private String sfsh;
+	
+	/**
+	 * 回复内容
+	 */
+					
+	private String shhf;
+	
+	
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat
+	private Date addtime;
+
+	public Date getAddtime() {
+		return addtime;
+	}
+	public void setAddtime(Date addtime) {
+		this.addtime = addtime;
+	}
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+	/**
+	 * 设置：项目名称
+	 */
+	public void setXiangmumingcheng(String xiangmumingcheng) {
+		this.xiangmumingcheng = xiangmumingcheng;
+	}
+	/**
+	 * 获取：项目名称
+	 */
+	public String getXiangmumingcheng() {
+		return xiangmumingcheng;
+	}
+	/**
+	 * 设置：考核类别
+	 */
+	public void setKaoheleibie(String kaoheleibie) {
+		this.kaoheleibie = kaoheleibie;
+	}
+	/**
+	 * 获取：考核类别
+	 */
+	public String getKaoheleibie() {
+		return kaoheleibie;
+	}
+	/**
+	 * 设置：项目图片
+	 */
+	public void setXiangmutupian(String xiangmutupian) {
+		this.xiangmutupian = xiangmutupian;
+	}
+	/**
+	 * 获取：项目图片
+	 */
+	public String getXiangmutupian() {
+		return xiangmutupian;
+	}
+	/**
+	 * 设置：项目说明
+	 */
+	public void setXiangmushuoming(String xiangmushuoming) {
+		this.xiangmushuoming = xiangmushuoming;
+	}
+	/**
+	 * 获取：项目说明
+	 */
+	public String getXiangmushuoming() {
+		return xiangmushuoming;
+	}
+	/**
+	 * 设置：自评评分
+	 */
+	public void setZipingpingfen(String zipingpingfen) {
+		this.zipingpingfen = zipingpingfen;
+	}
+	/**
+	 * 获取：自评评分
+	 */
+	public String getZipingpingfen() {
+		return zipingpingfen;
+	}
+	/**
+	 * 设置：自评依据
+	 */
+	public void setZipingyiju(String zipingyiju) {
+		this.zipingyiju = zipingyiju;
+	}
+	/**
+	 * 获取：自评依据
+	 */
+	public String getZipingyiju() {
+		return zipingyiju;
+	}
+	/**
+	 * 设置：员工账号
+	 */
+	public void setYuangongzhanghao(String yuangongzhanghao) {
+		this.yuangongzhanghao = yuangongzhanghao;
+	}
+	/**
+	 * 获取：员工账号
+	 */
+	public String getYuangongzhanghao() {
+		return yuangongzhanghao;
+	}
+	/**
+	 * 设置：员工姓名
+	 */
+	public void setYuangongxingming(String yuangongxingming) {
+		this.yuangongxingming = yuangongxingming;
+	}
+	/**
+	 * 获取：员工姓名
+	 */
+	public String getYuangongxingming() {
+		return yuangongxingming;
+	}
+	/**
+	 * 设置：企业名称
+	 */
+	public void setQiyemingcheng(String qiyemingcheng) {
+		this.qiyemingcheng = qiyemingcheng;
+	}
+	/**
+	 * 获取：企业名称
+	 */
+	public String getQiyemingcheng() {
+		return qiyemingcheng;
+	}
+	/**
+	 * 设置：组长账号
+	 */
+	public void setZuzhangzhanghao(String zuzhangzhanghao) {
+		this.zuzhangzhanghao = zuzhangzhanghao;
+	}
+	/**
+	 * 获取：组长账号
+	 */
+	public String getZuzhangzhanghao() {
+		return zuzhangzhanghao;
+	}
+	/**
+	 * 设置：组长姓名
+	 */
+	public void setZuzhangxingming(String zuzhangxingming) {
+		this.zuzhangxingming = zuzhangxingming;
+	}
+	/**
+	 * 获取：组长姓名
+	 */
+	public String getZuzhangxingming() {
+		return zuzhangxingming;
+	}
+	/**
+	 * 设置：互评员工
+	 */
+	public void setHupingyuangong(String hupingyuangong) {
+		this.hupingyuangong = hupingyuangong;
+	}
+	/**
+	 * 获取：互评员工
+	 */
+	public String getHupingyuangong() {
+		return hupingyuangong;
+	}
+	/**
+	 * 设置：互评评分
+	 */
+	public void setHupingpingfen(String hupingpingfen) {
+		this.hupingpingfen = hupingpingfen;
+	}
+	/**
+	 * 获取：互评评分
+	 */
+	public String getHupingpingfen() {
+		return hupingpingfen;
+	}
+	/**
+	 * 设置：互评依据
+	 */
+	public void setHupingyiju(String hupingyiju) {
+		this.hupingyiju = hupingyiju;
+	}
+	/**
+	 * 获取：互评依据
+	 */
+	public String getHupingyiju() {
+		return hupingyiju;
+	}
+	/**
+	 * 设置：是否审核
+	 */
+	public void setSfsh(String sfsh) {
+		this.sfsh = sfsh;
+	}
+	/**
+	 * 获取：是否审核
+	 */
+	public String getSfsh() {
+		return sfsh;
+	}
+	/**
+	 * 设置：回复内容
+	 */
+	public void setShhf(String shhf) {
+		this.shhf = shhf;
+	}
+	/**
+	 * 获取：回复内容
+	 */
+	public String getShhf() {
+		return shhf;
+	}
+
+}

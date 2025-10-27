@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.LingdaopingfenDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.LingdaopingfenEntity" id="lingdaopingfenMap">
+        <result property="xiangmumingcheng" column="xiangmumingcheng"/>
+        <result property="kaoheleibie" column="kaoheleibie"/>
+        <result property="xiangmutupian" column="xiangmutupian"/>
+        <result property="xiangmushuoming" column="xiangmushuoming"/>
+        <result property="zipingpingfen" column="zipingpingfen"/>
+        <result property="zipingyiju" column="zipingyiju"/>
+        <result property="yuangongzhanghao" column="yuangongzhanghao"/>
+        <result property="yuangongxingming" column="yuangongxingming"/>
+        <result property="qiyemingcheng" column="qiyemingcheng"/>
+        <result property="hupingpingfen" column="hupingpingfen"/>
+        <result property="hupingyiju" column="hupingyiju"/>
+        <result property="hupingyuangong" column="hupingyuangong"/>
+        <result property="zuzhangzhanghao" column="zuzhangzhanghao"/>
+        <result property="zuzhangxingming" column="zuzhangxingming"/>
+        <result property="xiaozukoufen" column="xiaozukoufen"/>
+        <result property="koufenyiju" column="koufenyiju"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+        <result property="lingdaozhanghao" column="lingdaozhanghao"/>
+        <result property="lingdaoxingming" column="lingdaoxingming"/>
+        <result property="lingdaopingfen" column="lingdaopingfen"/>
+        <result property="pingfenyiju" column="pingfenyiju"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.LingdaopingfenView" >
+
+		SELECT  lingdaopingfen.* FROM lingdaopingfen  lingdaopingfen 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.LingdaopingfenView" >
+		SELECT * FROM lingdaopingfen  lingdaopingfen <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

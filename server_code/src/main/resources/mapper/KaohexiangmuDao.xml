@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.KaohexiangmuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.KaohexiangmuEntity" id="kaohexiangmuMap">
+        <result property="xiangmumingcheng" column="xiangmumingcheng"/>
+        <result property="kaoheleibie" column="kaoheleibie"/>
+        <result property="xiangmutupian" column="xiangmutupian"/>
+        <result property="xiangmushuoming" column="xiangmushuoming"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.KaohexiangmuView" >
+
+		SELECT  kaohexiangmu.* FROM kaohexiangmu  kaohexiangmu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.KaohexiangmuView" >
+		SELECT * FROM kaohexiangmu  kaohexiangmu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
